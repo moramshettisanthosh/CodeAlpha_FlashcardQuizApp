@@ -1,20 +1,19 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Button } from 'react-native';
 
 export default function App() {
+  const [showAnswer, setShowAnswer] = useState(false);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+    <View style={{ padding: 20 }}>
+      <Text style={{ fontSize: 24 }}>What is React Native?</Text>
+      {showAnswer ? (
+        <Text style={{ color: 'green' }}>A way to build mobile apps using JavaScript!</Text>
+      ) : null}
+      <Button
+        title="Show Answer"
+        onPress={() => setShowAnswer(true)}
+      />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
